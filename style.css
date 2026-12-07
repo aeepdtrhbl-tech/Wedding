@@ -1,0 +1,309 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #0b0a08;
+  color: #f3e5ab;
+  font-family: 'Montserrat', sans-serif;
+  overflow-x: hidden;
+}
+
+/* Subtle Islamic Geometric Background Pattern */
+.gate-overlay, .invitation-content {
+  background-color: #0b0a08;
+  background-image: radial-gradient(circle at center, rgba(212, 175, 55, 0.08) 1px, transparent 1px),
+                    radial-gradient(circle at center, rgba(212, 175, 55, 0.05) 8px, transparent 9px);
+  background-size: 48px 48px;
+}
+
+/* --- GATE OVERLAY --- */
+.gate-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  transition: opacity 1.2s ease 0.8s, visibility 1.2s ease 0.8s;
+}
+
+.gate-overlay.opened {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Hanging Crescents */
+.crescent {
+  position: absolute;
+  top: 0;
+  color: #d4af37;
+  font-size: 1.4rem;
+  padding-top: 35px;
+  border-left: 1px solid rgba(212, 175, 55, 0.35);
+}
+.left-crescent { left: 18%; }
+.right-crescent { right: 18%; }
+
+/* Typography */
+.greeting {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(2.2rem, 5vw, 3.2rem);
+  font-weight: 500;
+  background: linear-gradient(135deg, #f3e5ab, #d4af37, #aa771c);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+  font-size: 0.75rem;
+  letter-spacing: 0.35em;
+  color: #d4af37;
+  margin-top: 6px;
+  margin-bottom: 28px;
+}
+
+/* --- 3D ARCHED DOOR --- */
+.door-frame {
+  position: relative;
+  width: 210px;
+  height: 290px;
+  border: 2px solid #d4af37;
+  border-radius: 110px 110px 0 0;
+  padding: 6px;
+  display: flex;
+  perspective: 1200px;
+  box-shadow: 0 0 30px rgba(212, 175, 55, 0.15);
+  margin-bottom: 28px;
+}
+
+.door {
+  width: 50%;
+  height: 100%;
+  border: 1.5px solid #d4af37;
+  background: rgba(15, 13, 10, 0.9);
+  transition: transform 1.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.left-door {
+  border-radius: 105px 0 0 0;
+  transform-origin: left center;
+}
+
+.right-door {
+  border-radius: 0 105px 0 0;
+  transform-origin: right center;
+}
+
+/* Gold Lattice Mesh Inside Doors */
+.lattice {
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(45deg, rgba(212, 175, 55, 0.25) 1px, transparent 1px),
+    linear-gradient(-45deg, rgba(212, 175, 55, 0.25) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+.center-emblem {
+  position: absolute;
+  top: 62%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #0b0a08;
+  border: 1.5px solid #d4af37;
+  color: #d4af37;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  transition: opacity 0.4s ease;
+}
+
+/* Triggered Swing Animation */
+.gate-overlay.opened .left-door {
+  transform: rotateY(-105deg);
+}
+.gate-overlay.opened .right-door {
+  transform: rotateY(105deg);
+}
+.gate-overlay.opened .center-emblem {
+  opacity: 0;
+}
+
+/* Gold Pill Button */
+.open-btn {
+  background: linear-gradient(135deg, #f3e5ab 0%, #d4af37 50%, #aa771c 100%);
+  color: #14110c;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  padding: 12px 46px;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(212, 175, 55, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.open-btn:hover {
+  transform: scale(1.04);
+  box-shadow: 0 6px 28px rgba(212, 175, 55, 0.55);
+}
+
+.sound-note {
+  margin-top: 12px;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 0.9rem;
+  color: rgba(243, 229, 171, 0.75);
+}
+
+/* --- MAIN INVITATION CONTENT --- */
+.invitation-content {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 60px 20px;
+}
+
+.card-section {
+  max-width: 680px;
+  width: 100%;
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  border-radius: 16px;
+  padding: 45px 25px;
+  text-align: center;
+  background: rgba(15, 13, 10, 0.85);
+}
+
+.bismillah {
+  font-size: 2rem;
+  color: #d4af37;
+  margin-bottom: 16px;
+}
+
+.intro-text, .invite-line {
+  font-size: 0.95rem;
+  color: #d6c79c;
+  letter-spacing: 0.08em;
+}
+
+.couple-names {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.8rem, 6vw, 4.2rem);
+  font-style: italic;
+  color: #f3e5ab;
+  margin: 18px 0;
+}
+
+.couple-names span {
+  color: #d4af37;
+  font-size: 2.2rem;
+}
+
+.divider {
+  color: #d4af37;
+  margin: 24px 0;
+  font-size: 1.2rem;
+}
+
+/* Countdown */
+.countdown {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 36px;
+}
+
+.countdown div {
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  border-radius: 8px;
+  padding: 12px 16px;
+  min-width: 72px;
+}
+
+.countdown span {
+  display: block;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: #d4af37;
+}
+
+.countdown small {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* Events */
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.event-box {
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 12px;
+  padding: 24px 18px;
+}
+
+.event-box h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem;
+  color: #d4af37;
+  margin-bottom: 10px;
+}
+
+.event-box p {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #e6d8b5;
+}
+
+.map-link {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 8px 20px;
+  border: 1px solid #d4af37;
+  border-radius: 50px;
+  color: #d4af37;
+  text-decoration: none;
+  font-size: 0.8rem;
+  transition: background 0.2s, color 0.2s;
+}
+
+.map-link:hover {
+  background: #d4af37;
+  color: #0b0a08;
+}
+
+/* Floating Audio Control */
+.mute-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 40;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid #d4af37;
+  background: #0b0a08;
+  color: #d4af37;
+  cursor: pointer;
+}
+.hidden { display: none; }
